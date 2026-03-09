@@ -1,0 +1,34 @@
+@using System
+@rendermode InteractiveServer
+
+<div class="card event-card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Name</h5>
+
+        <p class="card-text mb-1">
+            <strong>Date:</strong>
+            @(Date == DateTime.MinValue ? "TBD" : Date.ToString("MMMM d, yyyy h:mm tt"))
+        </p>
+
+        @if (!string.IsNullOrWhiteSpace(Location))
+        {
+            <p class="card-text">
+                <strong>Location:</strong> @Location
+            </p>
+        }
+        @if (OnEditClicked.HasDelegate)
+        {
+            <button class="btn btn-sm btn-secondary" @onclick="OnEdit">Edit</button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string Name { get; set; } = "";
+    [Parameter] public DateTime Date { get; set; }
+    [Parameter] public string Location { get; set; } = "";
+
+    [Parameter] public EventCallback OnEditClicked { get; set; }
+
+    private Task OnEdit() => OnEditClicked.InvokeAsync();
+}

@@ -1,0 +1,42 @@
+@page "/admin/registrations"
+@inject RegistrationStore RegStore
+@inject EventStore EventStore
+
+
+
+<h2>All Registrations</h2>
+
+@if (!RegStore.Registrations.Any())
+{
+    <p>No registrations yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Event</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Attendees</th>
+                <th>Notes</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var r in RegStore.Registrations)
+            {
+                var ev = EventStore.Events.FirstOrDefault(e => e.Id == r.EventId);
+
+                <tr>
+                    <td>@ev?.Name</td>
+                    <td>@r.Name</td>
+                    <td>@r.Email</td>
+                    <td>@r.Phone</td>
+                    <td>@r.Attendees</td>
+                    <td>@r.Notes</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

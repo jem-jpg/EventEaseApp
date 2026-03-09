@@ -1,0 +1,18 @@
+@page "/events"
+@inject EventStore Store
+
+<h2>All Events</h2>
+
+@foreach (var ev in Store.Events)
+{
+    <div class="mb-3">
+        <EventCard Name="@ev.Name"
+                   Date="@ev.Date"
+                   Location="@ev.Location" />
+
+        <NavLink class="btn btn-success mt-2"
+                 href="@($"/events/{ev.Id}/register")">
+            Register
+        </NavLink>
+    </div>
+}

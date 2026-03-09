@@ -1,0 +1,26 @@
+.event-card[b-n62tgmp3ai] {
+  border-left: 4px solid #1b6ec2;
+  transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.event-card:hover[b-n62tgmp3ai] {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.event-card .card-body[b-n62tgmp3ai] {
+  padding: 1rem 1rem;
+}
+
+.event-card .card-title[b-n62tgmp3ai] {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.event-date[b-n62tgmp3ai] {
+  color: #4b5563; /* gray-600 */
+}
+
+.event-location[b-n62tgmp3ai] {
+  color: #6b7280; /* gray-500 */
+}

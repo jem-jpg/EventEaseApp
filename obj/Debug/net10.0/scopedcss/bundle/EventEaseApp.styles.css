@@ -1,0 +1,374 @@
+/* /Components/Layout/MainLayout.razor.rz.scp.css */
+.page[b-zudznlcy3e] {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main[b-zudznlcy3e] {
+    flex: 1;
+}
+
+.sidebar[b-zudznlcy3e] {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+.top-row[b-zudznlcy3e] {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row[b-zudznlcy3e]  a, .top-row[b-zudznlcy3e]  .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row[b-zudznlcy3e]  a:hover, .top-row[b-zudznlcy3e]  .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .top-row[b-zudznlcy3e]  a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+@media (max-width: 640.98px) {
+    .top-row[b-zudznlcy3e] {
+        justify-content: space-between;
+    }
+
+    .top-row[b-zudznlcy3e]  a, .top-row[b-zudznlcy3e]  .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page[b-zudznlcy3e] {
+        flex-direction: row;
+    }
+
+    .sidebar[b-zudznlcy3e] {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+    }
+
+    .top-row[b-zudznlcy3e] {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row.auth[b-zudznlcy3e]  a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    .top-row[b-zudznlcy3e], article[b-zudznlcy3e] {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+#blazor-error-ui[b-zudznlcy3e] {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss[b-zudznlcy3e] {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+/* /Components/Layout/NavMenu.razor.rz.scp.css */
+/* Sidebar Background */
+.nav-scrollable[b-u0wueg3z6m] {
+    background: linear-gradient(180deg, #0d1b2a, #1b263b);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Top bar */
+.top-row[b-u0wueg3z6m] {
+    min-height: 3.5rem;
+    background-color: #0d1b2a; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Nav items */
+.nav-item[b-u0wueg3z6m]  .nav-link {
+    color: #e0e6ed;
+    background: none;
+    border-radius: 6px;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect */
+.nav-item[b-u0wueg3z6m]  .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+/* Active link */
+.nav-item[b-u0wueg3z6m]  a.active {
+    background-color: #415a77;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Icons */
+.bi[b-u0wueg3z6m] {
+    filter: brightness(1.2);
+}
+
+/* Mobile toggle button */
+.navbar-toggler[b-u0wueg3z6m] {
+    appearance: none;
+    cursor: pointer;
+    width: 3.5rem;
+    height: 2.5rem;
+    color: white;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    border: none;
+    background: none;
+}
+
+/* Hide the checkbox itself */
+.navbar-toggler[type="checkbox"][b-u0wueg3z6m] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.navbar-toggler:checked[b-u0wueg3z6m] {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+.navbar-toggler[b-u0wueg3z6m]::before {
+    content: "\2630"; /* hamburger icon */
+    font-size: 1.8rem;
+    color: #e0e6ed;
+    pointer-events: none;
+}
+
+/* Scroll behavior for large screens */
+@media (min-width: 641px) {
+    .nav-scrollable[b-u0wueg3z6m] {
+        display: block;
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}
+.session-info[b-u0wueg3z6m] {
+    font-size: 0.75rem;
+    color: #e0e6ed;
+    opacity: 0.7;
+    padding: 1rem 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+/* /Components/Layout/ReconnectModal.razor.rz.scp.css */
+.components-reconnect-first-attempt-visible[b-j7qedoyzvs],
+.components-reconnect-repeated-attempt-visible[b-j7qedoyzvs],
+.components-reconnect-failed-visible[b-j7qedoyzvs],
+.components-pause-visible[b-j7qedoyzvs],
+.components-resume-failed-visible[b-j7qedoyzvs],
+.components-rejoining-animation[b-j7qedoyzvs] {
+    display: none;
+}
+
+#components-reconnect-modal.components-reconnect-show .components-reconnect-first-attempt-visible[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-show .components-rejoining-animation[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-paused .components-pause-visible[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-resume-failed .components-resume-failed-visible[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-retrying[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-retrying .components-reconnect-repeated-attempt-visible[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-retrying .components-rejoining-animation[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-failed[b-j7qedoyzvs],
+#components-reconnect-modal.components-reconnect-failed .components-reconnect-failed-visible[b-j7qedoyzvs] {
+    display: block;
+}
+
+
+#components-reconnect-modal[b-j7qedoyzvs] {
+    background-color: white;
+    width: 20rem;
+    margin: 20vh auto;
+    padding: 2rem;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 3px 6px 2px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: display 0.5s allow-discrete, overlay 0.5s allow-discrete;
+    animation: components-reconnect-modal-fadeOutOpacity-b-j7qedoyzvs 0.5s both;
+    &[open]
+
+{
+    animation: components-reconnect-modal-slideUp-b-j7qedoyzvs 1.5s cubic-bezier(.05, .89, .25, 1.02) 0.3s, components-reconnect-modal-fadeInOpacity-b-j7qedoyzvs 0.5s ease-in-out 0.3s;
+    animation-fill-mode: both;
+}
+
+}
+
+#components-reconnect-modal[b-j7qedoyzvs]::backdrop {
+    background-color: rgba(0, 0, 0, 0.4);
+    animation: components-reconnect-modal-fadeInOpacity-b-j7qedoyzvs 0.5s ease-in-out;
+    opacity: 1;
+}
+
+@keyframes components-reconnect-modal-slideUp-b-j7qedoyzvs {
+    0% {
+        transform: translateY(30px) scale(0.95);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+@keyframes components-reconnect-modal-fadeInOpacity-b-j7qedoyzvs {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes components-reconnect-modal-fadeOutOpacity-b-j7qedoyzvs {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+.components-reconnect-container[b-j7qedoyzvs] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+#components-reconnect-modal p[b-j7qedoyzvs] {
+    margin: 0;
+    text-align: center;
+}
+
+#components-reconnect-modal button[b-j7qedoyzvs] {
+    border: 0;
+    background-color: #6b9ed2;
+    color: white;
+    padding: 4px 24px;
+    border-radius: 4px;
+}
+
+    #components-reconnect-modal button:hover[b-j7qedoyzvs] {
+        background-color: #3b6ea2;
+    }
+
+    #components-reconnect-modal button:active[b-j7qedoyzvs] {
+        background-color: #6b9ed2;
+    }
+
+.components-rejoining-animation[b-j7qedoyzvs] {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+    .components-rejoining-animation div[b-j7qedoyzvs] {
+        position: absolute;
+        border: 3px solid #0087ff;
+        opacity: 1;
+        border-radius: 50%;
+        animation: components-rejoining-animation-b-j7qedoyzvs 1.5s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+
+        .components-rejoining-animation div:nth-child(2)[b-j7qedoyzvs] {
+            animation-delay: -0.5s;
+        }
+
+@keyframes components-rejoining-animation-b-j7qedoyzvs {
+    0% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    4.9% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 0;
+    }
+
+    5% {
+        top: 40px;
+        left: 40px;
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+
+    100% {
+        top: 0px;
+        left: 0px;
+        width: 80px;
+        height: 80px;
+        opacity: 0;
+    }
+}
+/* /Components/Pages/EventCard.razor.rz.scp.css */
+.event-card[b-n62tgmp3ai] {
+  border-left: 4px solid #1b6ec2;
+  transition: box-shadow 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.event-card:hover[b-n62tgmp3ai] {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.event-card .card-body[b-n62tgmp3ai] {
+  padding: 1rem 1rem;
+}
+
+.event-card .card-title[b-n62tgmp3ai] {
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.event-date[b-n62tgmp3ai] {
+  color: #4b5563; /* gray-600 */
+}
+
+.event-location[b-n62tgmp3ai] {
+  color: #6b7280; /* gray-500 */
+}

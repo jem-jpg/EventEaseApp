@@ -1,0 +1,48 @@
+﻿@using Microsoft.AspNetCore.Components.Routing
+@using EventEaseApp.Services
+@inject SessionTracker Session
+
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/">EventEaseApp</a>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+
+        <!-- Home -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill" aria-hidden="true"></span> Home
+            </NavLink>
+        </div>
+
+        <!-- Events List -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/events">
+                <span class="bi bi-calendar-event-fill" aria-hidden="true"></span> Events
+            </NavLink>
+        </div>
+
+        <!-- Admin Registrations -->
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="/admin/registrations">
+                <span class="bi bi-people-fill" aria-hidden="true"></span> Admin Registrations
+            </NavLink>
+        </div>
+
+        <!-- Session Info -->
+        <div class="session-info px-3 mt-4 text-light small">
+            <div>Session: @Session.SessionId</div>
+
+            @if (!string.IsNullOrWhiteSpace(Session.CurrentUserName))
+            {
+                <div>User: @Session.CurrentUserName</div>
+            }
+        </div>
+
+    </nav>
+</div>

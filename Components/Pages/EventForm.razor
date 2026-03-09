@@ -1,0 +1,44 @@
+@using System
+@rendermode InteractiveServer
+
+<EditForm Model="Model" OnValidSubmit="Save">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+<div class="card p-3 mb-3">
+    <input class="form-control mb-2" @bind="Model.Name" placeholder="Event name" />
+
+<input type="datetime-local"
+       class="form-control mb-2"
+       value="@DateString"
+       @oninput="OnDateChanged" />
+
+
+    <input class="form-control mb-2" @bind="Model.Location" placeholder="Location" />
+
+    <button class="btn btn-primary" type="submit">Save</button>
+    <button class="btn btn-secondary ms-2" @onclick="Cancel">Cancel</button>
+</div>
+</EditForm>
+@code {
+    [Parameter] public EventData Model { get; set; } = new();
+    [Parameter] public EventCallback<EventData> OnSave { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+
+    private Task Save() => OnSave.InvokeAsync(Model);
+    private Task Cancel() => OnCancel.InvokeAsync();
+    private string? DateString
+    {
+        get => Model.Date == default
+            ? null
+            : Model.Date.ToString("yyyy-MM-ddTHH:mm");
+    }
+
+    private void OnDateChanged(ChangeEventArgs e)
+    {
+        if (DateTime.TryParse(e.Value?.ToString(), out var parsed))
+        {
+            Model.Date = parsed;
+        }
+    }
+
+}

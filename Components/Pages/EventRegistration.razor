@@ -1,0 +1,91 @@
+@page "/events/{Id:guid}/register"
+@rendermode InteractiveServer
+@using EventEaseApp.Models
+@using EventEaseApp.Services
+@inject NavigationManager Nav
+@inject EventStore Store
+@inject RegistrationStore RegStore
+@inject SessionTracker Session
+
+
+
+<h3>Register</h3>
+
+@if (Event is null)
+{
+    <p>Event not found.</p>
+}
+else
+{
+    <p>Registering for <strong>@Event.Name</strong></p>
+
+<EditForm Model="Registration" OnValidSubmit="CompleteRegistration">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label class="form-label">Your Name</label>
+        <InputText class="form-control" @bind-Value="Registration.Name" />
+        <ValidationMessage For="@(() => Registration.Name)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <InputText class="form-control" @bind-Value="Registration.Email" />
+        <ValidationMessage For="@(() => Registration.Email)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Phone</label>
+        <InputText class="form-control" @bind-Value="Registration.Phone" />
+        <ValidationMessage For="@(() => Registration.Phone)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Number of Attendees</label>
+        <InputNumber class="form-control" @bind-Value="Registration.Attendees" />
+        <ValidationMessage For="@(() => Registration.Attendees)" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Notes</label>
+        <InputTextArea class="form-control" @bind-Value="Registration.Notes" />
+    </div>
+
+    <button class="btn btn-success" type="submit">
+        Complete Registration
+    </button>
+</EditForm>
+
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private EventData? Event;
+    private RegistrationData Registration = new();
+
+    protected override void OnParametersSet()
+    {
+        Event = Store.Events.FirstOrDefault(e => e.Id == Id);
+
+        if (Event != null)
+        {
+            Registration = new RegistrationData
+            {
+                EventId = Event.Id
+            };
+        }
+    }
+    private void CompleteRegistration()
+    {
+        Session.CurrentUserName = Registration.Name;
+        Session.Touch();
+
+        RegStore.Add(Registration);
+        Nav.NavigateTo($"/events/{Event!.Id}");
+    }
+
+
+}
+

@@ -1,0 +1,80 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using EventEaseApp
+@using EventEaseApp.Components.Pages
+@inject EventStore Store
+
+<h2>Upcoming Events</h2>
+
+<button class="btn btn-primary mb-3" @onclick="StartAdd">Add Event</button>
+
+@if (IsEditing)
+{
+    <EventForm Model="EditingModel"
+               OnSave="SaveEvent"
+               OnCancel="CancelEdit" />
+}
+
+@foreach (var ev in Store.Events)
+{
+    <EventCard Name="@ev.Name"
+               Date="@ev.Date"
+               Location="@ev.Location"
+               OnEditClicked="@(() => StartEdit(ev))" />
+}
+
+@code {
+    private bool IsEditing = false;
+    private EventData EditingModel = new();
+    private EventData? EditingTarget = null;
+
+    private void StartAdd()
+    {
+        EditingModel = new EventData();
+        EditingTarget = null;
+        IsEditing = true;
+    }
+
+
+    private void StartEdit(EventData ev)
+    {
+        EditingModel = new EventData
+        {
+            Name = ev.Name,
+            Date = ev.Date,
+            Location = ev.Location
+        };
+
+        EditingTarget = ev;
+        IsEditing = true;
+    }
+
+private void SaveEvent(EventData model)
+{
+    if (EditingTarget == null)
+    {
+        Store.AddEvent(new EventData
+        {
+            Name = model.Name,
+            Date = model.Date,
+            Location = model.Location
+        });
+    }
+    else
+    {
+        EditingTarget.Name = model.Name;
+        EditingTarget.Date = model.Date;
+        EditingTarget.Location = model.Location;
+    }
+
+    IsEditing = false;
+    //reset form
+    EditingModel = new EventData();
+}
+
+
+    private void CancelEdit()
+    {
+        IsEditing = false;
+    }
+}

@@ -1,0 +1,71 @@
+@page "/events/{Id:guid}"
+@rendermode InteractiveServer
+@using EventEaseApp.Models
+
+@inject NavigationManager Nav
+@inject EventStore Store
+@inject RegistrationStore RegStore
+
+<h3>@Event?.Name</h3>
+
+@if (Event is null)
+{
+    <p>Event not found.</p>
+}
+else
+{
+    <p><strong>Date:</strong> @Event.Date.ToString("f")</p>
+    <p><strong>Location:</strong> @Event.Location</p>
+
+    <NavLink class="btn btn-primary"
+             href="@($"/events/{Event.Id}/register")">
+        Register
+    </NavLink>
+
+    <button class="btn btn-secondary ms-2" @onclick="GoBack">
+        Back
+    </button>
+
+    <h4 class="mt-4">Registrations</h4>
+
+    @if (!Registrations.Any())
+    {
+        <p>No registrations yet.</p>
+    }
+    else
+    {
+        <ul class="list-group">
+            @foreach (var r in Registrations)
+            {
+                <li class="list-group-item">
+                    <strong>@r.Name</strong> — @r.Email  
+                    <br />
+                    Attendees: @r.Attendees
+                    @if (!string.IsNullOrWhiteSpace(r.Notes))
+                    {
+                        <div><em>@r.Notes</em></div>
+                    }
+                </li>
+            }
+        </ul>
+    }
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private EventData? Event;
+    private IEnumerable<RegistrationData> Registrations = Enumerable.Empty<RegistrationData>();
+
+    protected override void OnParametersSet()
+    {
+        Event = Store.Events.FirstOrDefault(e => e.Id == Id);
+
+        if (Event != null)
+        {
+            Registrations = RegStore.GetForEvent(Event.Id);
+        }
+    }
+
+    private void GoBack() => Nav.NavigateTo("/events");
+}

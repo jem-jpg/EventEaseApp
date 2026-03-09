@@ -1,0 +1,89 @@
+/* Sidebar Background */
+.nav-scrollable[b-u0wueg3z6m] {
+    background: linear-gradient(180deg, #0d1b2a, #1b263b);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Top bar */
+.top-row[b-u0wueg3z6m] {
+    min-height: 3.5rem;
+    background-color: #0d1b2a; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Nav items */
+.nav-item[b-u0wueg3z6m]  .nav-link {
+    color: #e0e6ed;
+    background: none;
+    border-radius: 6px;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    padding-left: 0.75rem;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+/* Hover effect */
+.nav-item[b-u0wueg3z6m]  .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+/* Active link */
+.nav-item[b-u0wueg3z6m]  a.active {
+    background-color: #415a77;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Icons */
+.bi[b-u0wueg3z6m] {
+    filter: brightness(1.2);
+}
+
+/* Mobile toggle button */
+.navbar-toggler[b-u0wueg3z6m] {
+    appearance: none;
+    cursor: pointer;
+    width: 3.5rem;
+    height: 2.5rem;
+    color: white;
+    position: absolute;
+    top: 0.5rem;
+    right: 1rem;
+    border: none;
+    background: none;
+}
+
+/* Hide the checkbox itself */
+.navbar-toggler[type="checkbox"][b-u0wueg3z6m] {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.navbar-toggler:checked[b-u0wueg3z6m] {
+    background-color: rgba(255, 255, 255, 0.35);
+}
+.navbar-toggler[b-u0wueg3z6m]::before {
+    content: "\2630"; /* hamburger icon */
+    font-size: 1.8rem;
+    color: #e0e6ed;
+    pointer-events: none;
+}
+
+/* Scroll behavior for large screens */
+@media (min-width: 641px) {
+    .nav-scrollable[b-u0wueg3z6m] {
+        display: block;
+        height: calc(100vh - 3.5rem);
+        overflow-y: auto;
+    }
+}
+.session-info[b-u0wueg3z6m] {
+    font-size: 0.75rem;
+    color: #e0e6ed;
+    opacity: 0.7;
+    padding: 1rem 0.75rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}

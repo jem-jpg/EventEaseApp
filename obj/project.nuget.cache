@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "LfQaxfcbcGA=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\jemartinez\\EventEaseApp\\EventEaseApp\\EventEaseApp.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\jemartinez\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.2\\microsoft.aspnetcore.app.internal.assets.10.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}
